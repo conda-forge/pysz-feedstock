@@ -1,6 +1,6 @@
 context:
   name: pysz
-  version: "1.1.0"
+  version: "1.1.1"
   sz_version: "3.4.0"
 
 package:
@@ -9,15 +9,12 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: 52c5b0e66571ac379ca316b47c9c5594dfda6c14eaa59a61314a1872ed1bddf1
-  patches:
-    # Build against conda-forge's sz (SZ3) headers and zstd instead of cloning and building SZ3 with its bundled zstd.
-    - use-installed-sz3.patch
+  sha256: 412c97e5386ec54731bb7bcdc21292c8f1c7ef967f800914f7a42d035f48694e
 
 build:
-  number: 1
+  number: 0
   script:
-    # The patched setup.py takes SZ3's headers and zstd from this prefix.
+    # Build against conda-forge's sz (SZ3) headers and zstd instead of cloning and building SZ3 with its bundled zstd.
     - if: win
       then: set "PYSZ_SZ3_PREFIX=%LIBRARY_PREFIX%"
       else: export PYSZ_SZ3_PREFIX="$PREFIX"
