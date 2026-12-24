@@ -10,14 +10,11 @@ package:
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
   sha256: 412c97e5386ec54731bb7bcdc21292c8f1c7ef967f800914f7a42d035f48694e
-  patches:
-    # Build against conda-forge's sz (SZ3) headers and zstd instead of cloning and building SZ3 with its bundled zstd.
-    - use-installed-sz3.patch
 
 build:
   number: 0
   script:
-    # The patched setup.py takes SZ3's headers and zstd from this prefix.
+    # Build against conda-forge's sz (SZ3) headers and zstd instead of cloning and building SZ3 with its bundled zstd.
     - if: win
       then: set "PYSZ_SZ3_PREFIX=%LIBRARY_PREFIX%"
       else: export PYSZ_SZ3_PREFIX="$PREFIX"
