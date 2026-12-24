@@ -15,7 +15,7 @@ source:
     - use-installed-sz3.patch
 
 build:
-  number: 0
+  number: 1
   script:
     # The patched setup.py takes SZ3's headers and zstd from this prefix.
     - if: win
